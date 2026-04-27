@@ -1,0 +1,43 @@
+CREATE TABLE usuarios (
+    id_usuario SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL
+);
+
+CREATE TABLE arquivos (
+    id_arquivo SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    tipo VARCHAR(50),
+    id_usuario INT,
+    CONSTRAINT fk_usuario
+        FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id_usuario)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE visualizacoes (
+    id_visualizacao SERIAL PRIMARY KEY,
+    data_visualizacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    id_usuario INT,
+    id_arquivo INT,
+    CONSTRAINT fk_usuario_vis
+        FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id_usuario)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_arquivo_vis
+        FOREIGN KEY (id_arquivo)
+        REFERENCES arquivos(id_arquivo)
+        ON DELETE CASCADE
+);
+
+SELECT * FROM usuarios;
+SELECT * FROM arquivos;
+SELECT * FROM visualizacoes;
+SELECT * FROM arquivos WHERE id_usuario = 1;
+SELECT * FROM visualizacoes WHERE id_arquivo = 1;
+SELECT COUNT(*) FROM visualizacoes WHERE id_arquivo = 1;
+
+SELECT u.nome, a.nome, v.data_visualizacao
+FROM visualizacoes v
+JOIN usuarios u ON v.id_usuario = u.id_usuario
+JOIN arquivos a ON v.id_arquivo = a.id_arquivo;
