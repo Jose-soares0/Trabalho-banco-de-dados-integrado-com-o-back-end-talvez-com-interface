@@ -39,6 +39,5 @@ O sistema possui três partes principais:
 
 ---
 
-## 🎯 Objetivo
-
-Praticar integração entre Java e banco de dados, utilizando POO e DAO.
+## Link do video explicativo para o professor
+https://youtu.be/kH2dvECiyIQ
